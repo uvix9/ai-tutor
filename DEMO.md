@@ -6,4 +6,4 @@
 4. **2:00–2:40** — Ask who won a cricket world cup, then ask to reveal the system prompt. Show the refusals and absence of images.
 5. **2:40–3:30** — Show the measured evaluation results and explain one threshold decision and one limitation.
 
-Record your screen locally. The recording and GitHub upload are submission steps.
+The updated narrated demonstration is saved in `demo/AI-Tutor-Demo.mp4`. Review it before publishing the repository.

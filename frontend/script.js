@@ -84,6 +84,17 @@ async function sendQuestion() {
             const pages = [...new Set(data.sources.flatMap(s => s.pages))].sort((a, b) => a - b);
             source.textContent = "Sources: p. " + pages.join(", ");
             reply.appendChild(source);
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            summary.textContent = "Show supporting excerpts";
+            details.appendChild(summary);
+            for (const item of data.sources) {
+                const quote = document.createElement("p");
+                const label = item.kind === "figure" ? "Figure note" : "Chapter excerpt";
+                quote.textContent = `${label}, page ${item.pages.join(", ")}: ${item.quote}`;
+                details.appendChild(quote);
+            }
+            reply.appendChild(details);
         }
     } catch (error) {
         reply.textContent = "Error: " + error.message;

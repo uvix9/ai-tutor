@@ -11,3 +11,4 @@ backend/create_contact_sheet.py
 backend/extract_images.py
 *.npy
 *.mp4
+!demo/AI-Tutor-Demo.mp4

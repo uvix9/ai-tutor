@@ -16,16 +16,20 @@ def build_index(file_hash):
     return items, models.embed(texts)
 
 
-def pick_image(question, answer, items, vectors, grounded):
-    if not grounded or not items:
-        return None
+def matching_indices(question, items):
     # Require the question to mention a feature actually shown in the figure.
     # The answer may mention related concepts that are absent from the question.
     normalized = " ".join(re.findall(r"[a-z0-9]+", question.lower()))
     def has_phrase(phrase):
         return f" {phrase} " in f" {normalized} "
-    candidates = [n for n, item in enumerate(items)
-                  if all(any(has_phrase(cue) for cue in group) for group in item["cues"])]
+    return [n for n, item in enumerate(items)
+            if all(any(has_phrase(cue) for cue in group) for group in item["cues"])]
+
+
+def pick_image(question, answer, items, vectors, grounded):
+    if not grounded or not items:
+        return None
+    candidates = matching_indices(question, items)
     if not candidates:
         return None
     qv, av = models.embed([question, answer[:500]], query=True)

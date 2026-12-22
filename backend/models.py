@@ -1,5 +1,6 @@
 """Ollama adapters and a deterministic offline mode for plumbing checks."""
 import hashlib
+import json
 import re
 import numpy as np
 import requests
@@ -54,12 +55,23 @@ def embed(texts, query=False):
     return matrix / np.where(norms == 0, 1, norms)
 
 
-def chat(system, user):
+def chat(system, user, schema=None):
     if C.FAKE_MODELS:
+        if schema is not None:
+            data = json.loads(user)
+            stop = {"what", "when", "does", "with", "from", "that", "this", "have", "will", "your", "how"}
+            words = set(re.findall(r"[a-z]{4,}", data["question"].lower())) - stop
+            scored = [(len(words & set(re.findall(r"[a-z]{4,}", item["text"].lower()))), item["id"])
+                      for item in data["sentences"]]
+            best = max(scored, default=(0, 0))
+            return json.dumps({"ids": [best[1]] if best[0] else []})
         return "[Offline placeholder] " + user[-160:]
-    data = _post("/api/chat", {
+    payload = {
         "model": C.CHAT_MODEL, "stream": False,
         "options": {"temperature": 0, "seed": 42, "num_ctx": 4096},
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-    }, 180)
+    }
+    if schema is not None:
+        payload["format"] = schema
+    data = _post("/api/chat", payload, 180)
     return data["message"]["content"].strip()

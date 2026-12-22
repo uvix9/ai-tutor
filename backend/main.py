@@ -72,7 +72,7 @@ def chat(body: ChatInput):
     meta, vectors, image_vectors = load_topic(body.topicId)
     if meta["model_key"] != C.model_key():
         raise HTTPException(409, "This topic uses a different embedding model. Upload the PDF again.")
-    result = rag.answer(question, meta["chunks"], vectors)
+    result = rag.answer(question, meta["chunks"], vectors, meta["images"])
     image = images.pick_image(question, result["answer"], meta["images"], image_vectors, result["grounded"])
     return {"question": question, "answer": result["answer"], "image": image,
             "sources": result["sources"], "grounded": result["grounded"],
