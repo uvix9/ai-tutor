@@ -4,7 +4,7 @@ Upload a chapter PDF and ask questions about it. The tutor retrieves relevant pa
 
 ## Run locally
 
-Requirements: Python 3.10+, Ollama, and enough disk space for the models.
+Requirements: Python 3.12+, Ollama, and enough disk space for the models. The pinned NumPy version requires Python 3.12 or newer.
 
 ```bash
 cd ai-tutor
@@ -62,8 +62,8 @@ User template: `CONTEXT:\n{labelled passages}\n\nQUESTION: {question}\n\nANSWER:
 ```bash
 curl -F file=@samples/Sound.pdf http://127.0.0.1:8000/upload
 # Copy topicId from the response:
-curl -H 'Content-Type: application/json' \\
-  -d '{"topicId":"REPLACE_WITH_ID","question":"How is sound produced?"}' \\
+curl -H 'Content-Type: application/json' \
+  -d '{"topicId":"REPLACE_WITH_ID","question":"How is sound produced?"}' \
   http://127.0.0.1:8000/chat
 curl http://127.0.0.1:8000/images/REPLACE_WITH_ID
 ```
@@ -108,6 +108,12 @@ The 140-word setting provided a useful gap with fewer chunks than the 100-word s
 | Final | 24/25 | 24/25 | 25/25 |
 
 Reports are saved in `evaluation-before.json`, `evaluation-tuning1.json` and `evaluation-after.json`. The final run refused the vacuum question even though the chapter explains sound propagation through a medium. The 25 questions were also used during tuning, so the results may overstate performance on new questions.
+
+The gate score checks whether the model returned the standard refusal. The word score checks for expected substrings. Neither measures factual accuracy. Image accuracy includes 19 cases where no image was expected.
+
+Manual review found errors in the saved answers. The density graph shows high density and high pressure at the crest, and low density and low pressure at the trough. The two pipe activity reflects sound off the wall. The water answer claims the sound is muffled, which the cited activity does not establish. Review answers against the source pages before relying on them.
+
+An isolated API check from a local clone passed 18 checks for validation, concurrent uploads, persistence, image metadata and an unavailable Ollama service. These checks used offline model substitutes except for the unavailable service check. The real model results are in the reports above.
 
 ## Limitations and edge cases
 
