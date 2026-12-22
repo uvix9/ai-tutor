@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f3ff;
+    color: #292943;
+    min-height: 100vh;
+    padding: 30px 16px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 36px;
+    color: #6554c0;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #777;
+}
+
+.upload-section,
+.chat-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+h2 {
+    margin-bottom: 12px;
+    color: #39345c;
+}
+
+.upload-section p {
+    margin-bottom: 15px;
+    color: #777;
+}
+
+input[type="file"] {
+    display: block;
+    margin: 15px 0;
+}
+
+button {
+    background: #6554c0;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #5141a5;
+}
+
+#uploadStatus {
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+#chatBox {
+    height: 350px;
+    overflow-y: auto;
+    border: 1px solid #e5e2f5;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 20px 0;
+    background: #fcfbff;
+}
+
+.bot-message,
+.user-message {
+    padding: 12px 15px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    max-width: 85%;
+    line-height: 1.5;
+}
+
+.bot-message {
+    background: #eeeaff;
+    color: #39345c;
+    white-space: pre-wrap;
+}
+
+.bot-message img {
+    display: block;
+    max-width: 100%;
+    max-height: 300px;
+    margin: 10px 0;
+}
+
+.bot-message small {
+    display: block;
+    color: #655d80;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.user-message {
+    background: #6554c0;
+    color: white;
+    margin-left: auto;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+}
+
+#questionInput {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#questionInput:focus {
+    outline: 2px solid #b6aaf5;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .upload-section,
+    .chat-section {
+        padding: 18px;
+    }
+
+    .chat-input {
+        flex-direction: column;
+    }
+}

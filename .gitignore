@@ -1,0 +1,13 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+data/
+backend/storage/
+backend/documents/
+backend/create_contact_sheet.py
+backend/extract_images.py
+*.npy
+*.mp4

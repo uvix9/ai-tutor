@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>📚 AI Tutor</h1>
+            <p>Your personal AI-powered learning assistant</p>
+        </header>
+
+        <section class="upload-section">
+            <h2>Upload your chapter</h2>
+            <p>Upload a PDF to start learning.</p>
+
+            <input type="file" id="pdfFile" accept=".pdf">
+
+            <button id="uploadBtn">Upload PDF</button>
+
+            <p id="uploadStatus"></p>
+        </section>
+
+        <section class="chat-section">
+
+            <h2>Ask your doubts 💬</h2>
+
+            <div id="chatBox" role="log" aria-live="polite">
+                <div class="bot-message">
+                    Hello! Upload a chapter PDF and ask me anything about it.
+                </div>
+            </div>
+
+            <div class="chat-input">
+                <input type="text" id="questionInput" placeholder="Ask a question..." maxlength="500" disabled>
+
+                <button id="sendBtn" disabled>Send</button>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
